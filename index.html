@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu base PQRSF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1d1416,#f3ecee);--mut:light-dark(#6b5f62,#b9aaae);--v:#7B1F32;--v2:light-dark(#f6e9ec,#2a171c);--line:light-dark(#e6dadd,#3a2a2f);--ok:#1f7a4a;--warn:#b7791f;--bad:#b42318;--field:light-dark(#fff,#1d1719)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;margin:0 0 10px}h2{font-size:28px}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit;font-size:16px}
+.btn{background:var(--v);color:#fff;border:0;border-radius:10px;padding:12px 18px;min-height:44px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0a4b1;outline-offset:2px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.paso{color:var(--v);font-weight:800;font-size:14px;margin-bottom:4px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--v);color:#fff;padding:44px 0 38px}
+.hero h1{font-size:44px;font-weight:800;animation:up .7s ease both}
+.hero p{animation:up .7s .15s ease both}.hero .btn{animation:up .7s .3s ease both;transition:transform .2s}.hero .btn:hover{transform:translateY(-2px)}
+.reloj{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:20px;margin-bottom:14px;animation:up .6s ease both}
+.reloj svg circle.t{stroke-dasharray:63;stroke-dashoffset:63;animation:tick 3s linear infinite}
+@keyframes tick{to{stroke-dashoffset:0}}
+.hero p{font-size:18px;max-width:30em;opacity:.92;margin:0 0 20px}
+.hero .btn{background:#fff;color:var(--v)}
+.prog{display:flex;gap:6px;margin-top:22px}.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}.prog i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}.prog i.on::after{transform:scaleX(1)}
+</style>
+<header class="hero"><div class="w">
+  <div class="reloj"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/><circle class="t" cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-90 12 12)"/></svg>3 minutos · desde el celular</div>
+  <h1>Tu base PQRSF en 3 minutos</h1>
+  <p>Mismo Excel de siempre. Ahora cuenta días hábiles, avisa vencimientos y marca datos faltantes por ti.</p>
+  <a class="btn" href="#simulador">Probar ahora</a>
+  <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+</div></header>
+
+<style>
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.cmp div{border-radius:12px;padding:14px}
+.cmp .a{background:var(--v2)}.cmp .b{background:var(--v);color:#fff}
+.cmp b{display:block;font-size:13px;margin-bottom:6px;opacity:.8}
+.cmp ul{margin:0;padding-left:18px}
+.cmp li{opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}.in .cmp li{opacity:1;transform:none}
+.in .cmp .b li:nth-child(1){transition-delay:.5s}.in .cmp .b li:nth-child(2){transition-delay:.7s}.in .cmp .b li:nth-child(3){transition-delay:.9s}
+.in .cmp .a li:nth-child(2){transition-delay:.1s}.in .cmp .a li:nth-child(3){transition-delay:.2s}
+.cmp .a li{text-decoration:line-through;text-decoration-color:transparent;transition:opacity .4s,transform .4s,text-decoration-color .4s 1.2s}.in .cmp .a li{text-decoration-color:var(--mut)}
+</style>
+<section class="rv"><div class="w">
+  <div class="paso">1 de 4 · Qué cambia</div>
+  <h2>Menos trabajo manual</h2>
+  <div class="cmp">
+    <div class="a"><b>Antes</b><ul><li>Contar días a mano</li><li>Revisar vencimientos uno por uno</li><li>Reportes aparte</li></ul></div>
+    <div class="b"><b>Ahora</b><ul><li>Días hábiles automáticos</li><li>Vencimiento calculado</li><li>Tablero se actualiza solo</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.sim{background:var(--v2);border-radius:16px;padding:16px;margin-top:12px}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.campos label{font-size:13px;color:var(--mut);display:block}
+.campos input,.campos select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);color:var(--ink)}
+.campos input,.campos select{transition:border-color .25s,background .25s,box-shadow .25s}
+.campos .req{border:2px solid var(--bad);background:light-dark(#fdecec,#3a1d1d);animation:shake .3s}
+.campos .fill{border-color:var(--ok);box-shadow:0 0 0 3px light-dark(#dff3e8,#173525)}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.calc div{background:light-dark(#ececec,#2b2427);border-radius:8px;padding:8px 10px}
+.calc span{display:block;font-size:12px;color:var(--mut)}.calc b{font-size:17px;display:inline-block}.calc b.pop{animation:pop .35s}
+.calc .okc{background:light-dark(#dff3e8,#173525)}.calc .okc b{color:var(--ok)}.calc div{transition:background .3s}
+@media(max-width:520px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.retos{list-style:none;padding:0;margin:14px 0 0}
+.retos li{padding:8px 0 8px 34px;position:relative}
+.retos li::before{content:"";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.retos li.ok::before{background:var(--ok);border-color:var(--ok);animation:pop .35s}
+.retos li::after{content:"";position:absolute;left:8px;top:13px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .25s .1s}.retos li.ok::after{transform:rotate(45deg) scale(1)}
+.listo{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--ok);color:#fff;font-weight:700;animation:up .5s ease both}.listo.on{display:block}
+.retos li.ok{color:var(--ok);font-weight:600}
+.nota{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+<section id="simulador" class="rv"><div class="w">
+  <div class="paso">2 de 4 · Simulador</div>
+  <h2>Registra un caso de prueba</h2>
+  <p>Fila igual a tu base. Celda roja = dato obligatorio vacío.</p>
+  <div class="sim">
+    <div class="campos">
+      <div><label for="sRad">Radicado</label><input id="sRad" placeholder="1-2027-000123"></div>
+      <div><label for="sFr">Fecha radicado</label><input id="sFr" type="date"></div>
+      <div><label for="sTip">Tipología</label><select id="sTip"><option value="">Seleccionar</option><option>Aportes</option><option>Afiliación</option><option>Subsidio monetario</option><option>Servicios sociales</option></select></div>
+      <div><label for="sCor">Correo peticionario</label><input id="sCor" placeholder="No registra"></div>
+      <div><label for="sTra">Tipo de trámite</label><select id="sTra"><option value="">Seleccionar</option><option>Respuesta directa</option><option>Traslado a la CCF</option><option>Traslado externo</option></select></div>
+      <div><label for="sOfc">Oficio requerimiento CCF</label><input id="sOfc"></div>
+      <div><label for="sFf">Fecha respuesta final</label><input id="sFf" type="date"></div>
+      <div><label for="sOf">Oficio respuesta final</label><input id="sOf"></div>
+    </div>
+    <div class="calc" aria-live="polite">
+      <div><span>Días hábiles</span><b id="cD">–</b></div>
+      <div><span>Vence (día 15)</span><b id="cV">–</b></div>
+      <div><span>Estado</span><b id="cE">–</b></div>
+      <div><span>Faltan datos</span><b id="cF">–</b></div>
+    </div>
+    <div class="nota">Columnas grises: automáticas. En tu base real hay más campos.</div>
+  </div>
+  <ul class="retos" id="retos">
+    <li id="r1">Escribe radicado y fecha de radicado</li>
+    <li id="r2">Deja "Faltan datos" en Completo</li>
+    <li id="r3">Elige "Traslado a la CCF" y mira qué se pone rojo</li>
+    <li id="r4">Llena fecha y oficio de respuesta: estado pasa a Finalizado</li>
+  </ul>
+  <div class="listo" id="listo">Listo. Así funciona tu base real.</div>
+</div></section>
+
+<style>
+.semw{position:relative;margin:26px 0 6px}.sem{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700;color:#fff}
+.mk{position:absolute;top:-14px;left:0;width:0;height:0;border:8px solid transparent;border-top:12px solid var(--ink);transform:translateX(-8px);transition:left .8s cubic-bezier(.2,.8,.2,1);opacity:0}.mk.on{opacity:1}
+.sem div{transform:scaleY(0);transform-origin:bottom;transition:transform .4s}.in .sem div{transform:none}.in .sem div:nth-child(2){transition-delay:.1s}.in .sem div:nth-child(3){transition-delay:.2s}.in .sem div:nth-child(4){transition-delay:.3s}.in .sem div:nth-child(5){transition-delay:.4s}
+.sem div{display:flex;align-items:center;justify-content:center}
+.ej{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.dia{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px}
+.dia label{font-size:13px;color:var(--mut);display:block}
+.dia input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);color:var(--ink)}
+.res{margin-top:12px;padding:14px;border-radius:12px;border-left:6px solid var(--line);background:var(--v2);transition:border-color .4s}
+</style>
+<section class="rv"><div class="w">
+  <div class="paso">3 de 4 · Semáforo</div>
+  <h2>En qué día va tu radicado</h2>
+  <div class="semw"><i class="mk" id="mk"></i><div class="sem">
+    <div style="flex:14;background:#2f5d8a">0–13</div><div style="flex:1;background:var(--warn)">14</div><div style="flex:12;background:#8a8a8a">15–26</div><div style="flex:4;background:var(--bad)">27–30</div><div style="flex:3;background:#4a1220">+30</div>
+  </div></div>
+  <div class="ej"><span>Día 0: radicación</span><span>Día 15: vence</span><span>Día 30: límite con ampliación</span></div>
+  <div class="dia"><div><label for="dR">Fecha radicado</label><input id="dR" type="date"></div><div><label for="dC">Fecha de hoy</label><input id="dC" type="date"></div></div>
+  <div class="res" id="dRes">Elige fecha de radicado.</div>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;animation:up .35s ease both}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--v);transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}
+</style>
+<section class="rv"><div class="w">
+  <div class="paso">4 de 4 · Preguntas directas</div>
+  <h2>Lo que todos preguntan</h2>
+  <details><summary>¿Es más trabajo?</summary><p>No. Mismas columnas de base actual. Días, vencimiento y estado se calculan solos.</p></details>
+  <details><summary>¿Tablero es para vigilarme?</summary><p>Tablero muestra radicados cerca de vencer. Objetivo: que ningún caso pase del día 15 sin respuesta ni ampliación.</p></details>
+  <details><summary>¿Y si me equivoco?</summary><p>Se corrige en misma celda. Excel en SharePoint guarda historial de versiones.</p></details>
+  <details><summary>¿Cada cuánto se actualiza tablero?</summary><p>Lunes a viernes: 7:00 a. m., 1:00 p. m. y 4:00 p. m.</p></details>
+  <details><summary>¿Desde cuándo?</summary><p>4 de enero de 2027. Base arranca vacía.</p></details>
+</div></section>
+
+<style>
+footer.fin{background:var(--v);color:#fff;padding:36px 0 44px}
+.fin ol{padding-left:22px;margin:10px 0 22px}.fin li{margin:4px 0}
+.fin .btn{background:#fff;color:var(--v);transition:transform .2s}.fin .btn:hover{transform:translateY(-2px)}
+.fin li{opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s}.fin.in li{opacity:1;transform:none}.fin.in li:nth-child(2){transition-delay:.1s}.fin.in li:nth-child(3){transition-delay:.2s}.fin.in li:nth-child(4){transition-delay:.3s}.fin.in li:nth-child(5){transition-delay:.4s}
+</style>
+<footer class="fin rv"><div class="w">
+  <h2>5 reglas</h2>
+  <ol>
+    <li>Registrar radicado el día de asignación.</li>
+    <li>Un radicado por fila.</li>
+    <li>Usar listas desplegables.</li>
+    <li>No editar columnas grises.</li>
+    <li>Celda roja: completar dato.</li>
+  </ol>
+  <a class="btn" href="https://ssfgov.sharepoint.com/:f:/s/OficinadeProteccinalUsuario/IgDpwXsorK0nT5_K0bPTPYZ1AdpoxN1pp2uG4U0CdwZJRwY" target="_blank" rel="noopener">Abrir mi base</a>
+  <p style="font-size:13px;opacity:.85;margin-top:12px">Archivo: "Base gestor - TU NOMBRE". Acceso con cuenta de la Supersubsidio.</p>
+</div></footer>
+
+<script>
+{
+const F=new Set(['2026-12-08','2026-12-25','2027-01-01','2027-01-11','2027-03-22','2027-03-25','2027-03-26','2027-05-01','2027-05-10','2027-05-31','2027-06-07','2027-07-05','2027-07-12','2027-07-20','2027-08-07','2027-08-16','2027-10-18','2027-11-01','2027-11-15','2027-12-08','2027-12-25']);
+const $=i=>document.getElementById(i);
+const iso=d=>d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+const P=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d));};
+const hab=d=>{const w=d.getUTCDay();return w&&w!==6&&!F.has(iso(d));};
+const nx=d=>new Date(d.getTime()+864e5);
+const dias=(a,b)=>{let n=0,d=a;if(b<a)return 0;while(d<b){d=nx(d);if(hab(d))n++;}return n;};
+const sumar=(d,k)=>{let c=0;while(c<k){d=nx(d);if(hab(d))c++;}return d;};
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fm=d=>d.getUTCDate()+' '+M[d.getUTCMonth()];
+const now=new Date();const hoy=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+$('dC').value=iso(hoy);
+const done=new Set();
+function prog(){[...$('prog').children].forEach((x,i)=>x.classList.toggle('on',i<Math.max(1,Math.ceil(done.size)) ));}
+function sim(){
+  const v=id=>$(id).value.trim();
+  const rad=v('sRad'),fr=P(v('sFr')),ff=P(v('sFf')),tra=v('sTra');
+  const req=['sRad','sFr','sTip','sCor','sTra'];
+  if(tra==='Traslado a la CCF')req.push('sOfc');
+  if(v('sFf')||v('sOf'))req.push('sFf','sOf');
+  ['sRad','sFr','sTip','sCor','sTra','sOfc','sFf','sOf'].forEach(id=>$(id).classList.toggle('req',!!rad&&req.includes(id)&&!v(id)));
+  const falt=req.filter(id=>!v(id)).length;
+  const put=(id,t)=>{const e=$(id);if(e.textContent!==String(t)){e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}};
+  put('cD',fr?dias(fr,ff||hoy):'–');
+  put('cV',fr?fm(sumar(fr,15)):'–');
+  put('cE',rad?(ff?'Finalizado':'Pendiente'):'–');
+  put('cF',rad?(falt?'Faltan '+falt:'Completo'):'–');
+  $('cE').parentNode.classList.toggle('okc',$('cE').textContent==='Finalizado');
+  $('cF').parentNode.classList.toggle('okc',$('cF').textContent==='Completo');
+  ['sRad','sFr','sTip','sCor','sTra','sOfc','sFf','sOf'].forEach(id=>$(id).classList.toggle('fill',!!v(id)));
+  const ok=(id,c)=>{$(id).classList.toggle('ok',c);c?done.add(id):done.delete(id);};
+  ok('r1',!!rad&&!!fr); ok('r2',!!rad&&!falt); ok('r3',done.has('r3')||tra==='Traslado a la CCF'); ok('r4',!!ff&&!!v('sOf')&&$('cE').textContent==='Finalizado');
+  prog();
+  $('listo').classList.toggle('on',done.size===4);
+}
+document.querySelectorAll('.campos input,.campos select').forEach(e=>{e.addEventListener('input',sim);e.addEventListener('change',sim);});
+function dia(){
+  const r=P($('dR').value),c=P($('dC').value)||hoy,o=$('dRes');
+  const mk=$('mk');
+  if(!r){o.textContent='Elige fecha de radicado.';o.style.borderLeftColor='';mk.classList.remove('on');return;}
+  const n=dias(r,c);let t,col;
+  if(n<14){t='En término.';col='#2f5d8a';}
+  else if(n===14){t='Último día antes de vencer. Responder o enviar ampliación hoy.';col='#b7791f';}
+  else if(n<=26){t='Vencido sin respuesta. Válido solo con ampliación enviada.';col='#8a8a8a';}
+  else if(n<=30){t='Límite con ampliación. Responder ya.';col='#b42318';}
+  else{t='Fuera de término.';col='#4a1220';}
+  o.innerHTML='<b style="font-size:22px">Día '+n+'</b><br>Vence: '+fm(sumar(r,15))+' · Límite con ampliación: '+fm(sumar(r,30))+'<br>'+t;
+  o.style.borderLeftColor=col;
+  mk.classList.add('on');mk.style.left=Math.min(100,(Math.min(n,33)+.5)/34*100)+'%';
+}
+$('dR').addEventListener('input',dia);$('dC').addEventListener('input',dia);
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+sim();prog();
+}
+</script>
+</body>
+</html>
